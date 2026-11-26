@@ -4,7 +4,14 @@ Research a question and trace the answer back to its sources. Ask Pandi runs at 
 
 ## Gemini CLI
 
-Run `gemini extensions install https://github.com/webeng/ask-pandi-mcp`. In Gemini CLI, use `/mcp list` to check that Ask Pandi is connected.
+Run `gemini extensions install https://github.com/webeng/ask-pandi-mcp`. If your CLI rejects the Git clone configuration, run the following from a directory where you keep extensions:
+
+```sh
+git clone https://github.com/webeng/ask-pandi-mcp.git
+gemini extensions install ./ask-pandi-mcp
+```
+
+In Gemini CLI, use `/mcp list` to check that Ask Pandi is connected.
 
 ## Cursor
 
