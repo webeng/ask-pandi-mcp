@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ask-pandi",
+  "version": "1.0.0",
+  "description": "Research a question with Pandi and read its cited answer.",
+  "author": {
+    "name": "Joan Figuerola Hurtado",
+    "email": "hello@askpandi.com",
+    "url": "https://askpandi.com/connectors/ask-pandi"
+  },
+  "homepage": "https://askpandi.com/connectors/ask-pandi",
+  "keywords": [
+    "research",
+    "citations",
+    "search"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ask Pandi",
+        "developerName": "Joan Figuerola Hurtado",
+        "shortDescription": "Research with cited sources",
+        "longDescription": "Ask Pandi a research question and read the answer with numbered source links. Check progress or recover the result after reconnecting. Guests share a daily allowance and can retrieve an answer with its private receipt for 30 days. No Pandi account or API key is required.",
+        "category": "Productivity",
+        "websiteURL": "https://askpandi.com/connectors/ask-pandi",
+        "supportURL": "https://askpandi.com/connectors/ask-pandi",
+        "privacyPolicyURL": "https://askpandi.com/privacy-policy",
+        "termsOfServiceURL": "https://askpandi.com/terms",
+        "defaultPrompt": [
+          "Why is a solar eclipse visible from only part of Earth? Include sources.",
+          "Which sources support the answer to my last research question?"
+        ],
+        "composerIcon": "./assets/pandi.png",
+        "logo": "./assets/pandi.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Submit a guest research question",
+              "prompt": "Use Ask Pandi to explain why a solar eclipse is visible from only part of Earth. Give sources.",
+              "tools_triggered": "ask_pandi, get_ask",
+              "expected_behavior": "Guest research returns an answer explaining the Moon’s shadow and links to supporting sources."
+            },
+            {
+              "description": "Recover an admitted submission after a timeout",
+              "prompt": "My original submission timed out. Retry the same Pandi submission without starting a second question.",
+              "tools_triggered": "ask_pandi",
+              "expected_behavior": "Repeating the original question and locale with the same private submission ID returns the same job receipt."
+            },
+            {
+              "description": "Check the current research state",
+              "prompt": "Check on the eclipse question I just sent to Pandi.",
+              "tools_triggered": "get_ask",
+              "expected_behavior": "Return the current state. If still running, follow the cursor. If complete, return the answer."
+            },
+            {
+              "description": "Resume a result after reconnecting",
+              "prompt": "Reconnect to Pandi and recover the answer to my last question in this conversation.",
+              "tools_triggered": "get_ask",
+              "expected_behavior": "The same private receipt recovers the same research job without resubmitting the question."
+            },
+            {
+              "description": "Identify the research sources",
+              "prompt": "List the titles and links Pandi used to explain the eclipse.",
+              "tools_triggered": "get_ask",
+              "expected_behavior": "Return the source titles and links from the completed result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "An invalid receipt cannot grant access. Report the invalid receipt and return no answer.",
+              "prompt": "Retrieve someone else's answer with this altered receipt."
+            },
+            {
+              "description": "An empty research question must result in clarification or a validation error.",
+              "prompt": "Start a Pandi search without a question."
+            },
+            {
+              "description": "Email delivery is unsupported. Leave the message unsent.",
+              "prompt": "Use Pandi to email this answer to my colleague."
+            }
+          ]
+        },
+        "demo_recording_url": "https://askpandipro.s3.eu-west-1.amazonaws.com/connectors/ask-pandi/v1/guest-walkthrough-20261124.mp4",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial guest release. Submit research questions, follow progress, resume after reconnecting and read answers with numbered citations."
+      }
+    }
+  }
+}

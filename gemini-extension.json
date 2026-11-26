@@ -1,0 +1,10 @@
+{
+  "name": "ask-pandi",
+  "version": "1.0.0",
+  "mcpServers": {
+    "ask-pandi": {
+      "httpUrl": "https://askpandi.com/api/mcp",
+      "includeTools": ["ask_pandi", "get_ask"]
+    }
+  }
+}
